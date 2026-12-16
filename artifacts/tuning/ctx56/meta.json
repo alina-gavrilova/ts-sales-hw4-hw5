@@ -1,0 +1,26 @@
+{
+ "params": {
+  "context_length": 56,
+  "num_layers": 2,
+  "hidden_size": 40,
+  "dropout_rate": 0.1,
+  "lr": 0.003,
+  "batch_size": 128,
+  "num_batches_per_epoch": 50,
+  "embedding_dim": 16,
+  "distribution": "negbin",
+  "epochs": 12,
+  "early_stopping_patience": 3,
+  "num_samples": 200
+ },
+ "val_metrics": {
+  "mae_p50": 6.2541571842350265,
+  "pinball_p10": 0.6764193907106653,
+  "pinball_p50": 3.1270785921175133,
+  "pinball_p90": 3.3397871625116373,
+  "pinball_mean": 2.381095048446605,
+  "coverage_p10_p90": 0.8991543395055343,
+  "width_p10_p90": 13.779552860246193
+ },
+ "train_seconds": 69.24612494300004
+}

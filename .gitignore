@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+lightning_logs/
+artifacts/checkpoints/
+# сырые данные не храним в репозитории: скачиваются автоматически с UCI (src/data.py)
+data/

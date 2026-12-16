@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+openpyxl>=3.1
+pyyaml>=6.0
+torch>=2.2
+lightning>=2.2
+gluonts[torch]>=0.16
+neuralforecast>=3.0
+ipykernel

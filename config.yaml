@@ -1,0 +1,71 @@
+seed: 42
+
+data:
+  raw_path: data/Online Retail.xlsx
+  url: https://archive.ics.uci.edu/static/public/352/online+retail.zip
+  last_day: "2011-12-08"        # 9 декабря в выгрузке неполный
+  min_train_active_days: 10     # минимум дней с продажами в train, чтобы товар попал в оценку
+
+split:
+  train_end: "2011-09-15"       # train: 2010-12-01 .. 2011-09-15 (289 дней)
+  val_end: "2011-10-13"         # validation: 2011-09-16 .. 2011-10-13 (28 дней = 2 окна)
+  horizon: 14                   # test: 2011-10-14 .. 2011-12-08 (56 дней = 4 окна)
+  step: 14                      # шаг между точками rolling-origin
+
+groups:
+  # доля дней с продажами в train (с первой продажи товара)
+  bounds: [0.15, 0.40]          # sparse < 0.15 <= intermittent < 0.40 <= regular
+
+baseline:
+  season_length: 7
+  n_weeks_grid: [2, 4, 6, 8, 12]   # сколько прошлых недель брать, выбирается по validation
+
+model:
+  context_length: 28
+  num_layers: 2
+  hidden_size: 40
+  dropout_rate: 0.1
+  lr: 0.003
+  batch_size: 128
+  num_batches_per_epoch: 50
+  embedding_dim: 16
+  distribution: negbin          # negbin | student_t
+  epochs: 12
+  early_stopping_patience: 3
+  num_samples: 200              # траекторий для квантилей
+
+tuning:
+  use_cache: true               # брать готовых кандидатов из artifacts/tuning и прогнозы из results/
+  candidates:
+    base: {}
+    ctx56: {context_length: 56}
+    hidden64: {hidden_size: 64}
+    dropout30: {dropout_rate: 0.3}
+    lr1e-3: {lr: 0.001}
+    student_t: {distribution: student_t}
+
+# ---- ДЗ 5: интерпретируемый N-BEATS (NeuralForecast) ----
+hw5:
+  baseline_forecasts: results/forecasts_test.csv.gz   # прогнозы baseline из ДЗ 4
+  mase_season: 7
+  cache_dir: artifacts/nbeats
+  output: results/hw5_nbeats_test.csv.gz
+  model:
+    input_size: 28            # длина истории L
+    n_blocks: 1               # блоков в каждом стеке (trend, seasonality)
+    hidden: 64                # ширина двух слоёв MLP в блоке
+    n_basis: 2                # степень полинома в trend-стеке
+    n_harmonics: 3            # шаг частот в seasonality-стеке
+    max_steps: 12000
+    lr: 0.003
+    batch_size: 32            # рядов в батче
+    windows_batch_size: 256   # окон в батче
+    val_check_steps: 500
+    patience: -1              # без ранней остановки, длину обучения выбираем кандидатами
+  candidates:
+    base: {}
+    steps5000: {max_steps: 5000}
+    ctx56: {input_size: 56}
+    harm1: {n_harmonics: 1}
+    blocks2: {n_blocks: 2}
+    lr1e-2: {lr: 0.01}

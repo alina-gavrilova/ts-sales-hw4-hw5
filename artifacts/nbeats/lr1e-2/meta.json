@@ -1,0 +1,17 @@
+{
+ "params": {
+  "input_size": 28,
+  "n_blocks": 1,
+  "hidden": 64,
+  "n_basis": 2,
+  "n_harmonics": 3,
+  "max_steps": 12000,
+  "lr": 0.01,
+  "batch_size": 32,
+  "windows_batch_size": 256,
+  "val_check_steps": 500,
+  "patience": -1
+ },
+ "val_mae": 6.65204617124494,
+ "train_seconds": 75.20090513599996
+}
