@@ -6,14 +6,8 @@
 - ДЗ 5 (`analysis_hw5.ipynb`): интерпретируемый N-BEATS (NeuralForecast), вклады компонент level / trend / seasonality, сравнение с P50 baseline из ДЗ 4.
 
 ## Запуск
-
-```bash
-pip install -r requirements.txt
-jupyter notebook          # открыть analysis.ipynb или analysis_hw5.ipynb и выполнить сверху вниз
-```
-
 Ноутбуки запускать из корня репозитория. Файл `data/Online Retail.xlsx` скачивается с
-[UCI](https://archive.ics.uci.edu/dataset/352/online+retail), если его нет в `data/` (можно положить вручную, в git он не хранится).
+[UCI](https://archive.ics.uci.edu/dataset/352/online+retail), если его нет в `data/` (можно положить вручную).
 
 Обученные модели (`artifacts/`) и прогнозы (`results/`) лежат в репозитории, поэтому ноутбуки проходят примерно за минуту.
 Полный пересчёт: поставить `tuning.use_cache: false` в `config.yaml` и удалить `results/forecasts_test.csv.gz`
