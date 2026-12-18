@@ -49,5 +49,3 @@
 | seasonal-naive P50 | 6.579 | 1.506 | 0.652 |
 
 Метрики по группам и выводы - в ноутбуках, таблицы в `results/metrics_test.csv` и `results/hw5_metrics.csv`.
-
-Запускалось на Python 3.12 и 3.13 (gluonts 0.17.0, neuralforecast 3.4.0, torch 2.15.0, lightning 2.6.6).
